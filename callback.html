@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RingzLab OAuth Callback</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #08050d; color: #f3f0ff; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; text-align: center; }
+    .box { max-width: 540px; background: #120b1d; border: 1px solid rgba(192,132,252,0.28); border-radius: 16px; padding: 2rem; }
+    code { display: block; margin-top: 1rem; padding: 0.75rem; background: #08050d; border-radius: 8px; word-break: break-all; color: #c084fc; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>RingzLab TikTok Authorization</h2>
+    <p id="status">Completing secure handoff to RingzLab Studio...</p>
+    <code id="info"></code>
+  </div>
+  <script>
+    const qs = window.location.search;
+    const params = new URLSearchParams(qs);
+    if (params.get("code")) {
+      document.getElementById("info").textContent = "Redirecting to local studio callback...";
+      window.location.replace("http://127.0.0.1:8080/callback" + qs);
+    } else if (params.get("error")) {
+      document.getElementById("status").textContent = "Authorization error:";
+      document.getElementById("info").textContent = params.get("error_description") || params.get("error");
+    } else {
+      document.getElementById("status").textContent = "Ready for TikTok OAuth 2.0 callback.";
+      document.getElementById("info").textContent = "You may close this tab.";
+    }
+  </script>
+</body>
+</html>
